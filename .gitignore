@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+credentials*.json
+
+# OS files (Windows / macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors, IDEs & AI tools
+.vscode/
+.idea/
+.cursor/
+.gemini/
+*.swp
+
+# Logs, cache & temporary dependencies
+*.log
+node_modules/
+dist/
+.cache/
