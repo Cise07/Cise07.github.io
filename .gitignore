@@ -1,25 +1,40 @@
 # Environment & secrets
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.secret
 secrets.*
 credentials*.json
 
 # OS files (Windows / macOS)
 Thumbs.db
+ehthumbs.db
 Desktop.ini
+desktop.ini
 .DS_Store
+._*
 
 # Editors, IDEs & AI tools
 .vscode/
 .idea/
 .cursor/
 .gemini/
+.claude/
+.windsurf/
+.agents/
 *.swp
+*.swo
+*~
 
 # Logs, cache & temporary dependencies
 *.log
+*.tmp
+*.bak
 node_modules/
 dist/
+build/
 .cache/
