@@ -57,10 +57,14 @@
     --orb-2-dark: rgba(59, 130, 246, 0.15);
     --orb-3-dark: rgba(192, 38, 211, 0.16);
 
-    --scrollbar-track-light: #e4e8f3;
-    --scrollbar-track-dark: #10121b;
-    --scrollbar-thumb-light: #6d738b;
-    --scrollbar-thumb-dark: #6d7492;
+    --scrollbar-track-light: #edf0f8;
+    --scrollbar-track-dark: #120e24;
+    --scrollbar-thumb-light: rgba(109, 40, 217, 0.34);
+    --scrollbar-thumb-dark: rgba(179, 102, 255, 0.36);
+    --scrollbar-thumb-hover-light: rgba(109, 40, 217, 0.64);
+    --scrollbar-thumb-hover-dark: rgba(179, 102, 255, 0.68);
+    --scrollbar-thumb-active-light: #5b21b6;
+    --scrollbar-thumb-active-dark: #b366ff;
 
     /* Fallback defaults (Light) */
     --bg: var(--bg-light);
@@ -84,6 +88,8 @@
     --orb-3: var(--orb-3-light);
     --scrollbar-track: var(--scrollbar-track-light);
     --scrollbar-thumb: var(--scrollbar-thumb-light);
+    --scrollbar-thumb-hover: var(--scrollbar-thumb-hover-light);
+    --scrollbar-thumb-active: var(--scrollbar-thumb-active-light);
 
     @media (prefers-color-scheme: dark) {
         --bg: var(--bg-dark);
@@ -107,6 +113,8 @@
         --orb-3: var(--orb-3-dark);
         --scrollbar-track: var(--scrollbar-track-dark);
         --scrollbar-thumb: var(--scrollbar-thumb-dark);
+        --scrollbar-thumb-hover: var(--scrollbar-thumb-hover-dark);
+        --scrollbar-thumb-active: var(--scrollbar-thumb-active-dark);
     }
 
     &:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -132,6 +140,8 @@
         --orb-3: var(--orb-3-dark);
         --scrollbar-track: var(--scrollbar-track-dark);
         --scrollbar-thumb: var(--scrollbar-thumb-dark);
+        --scrollbar-thumb-hover: var(--scrollbar-thumb-hover-dark);
+        --scrollbar-thumb-active: var(--scrollbar-thumb-active-dark);
     }
 
     &:has(> head > meta[name="color-scheme"][content="light"]) {
@@ -157,6 +167,8 @@
         --orb-3: var(--orb-3-light);
         --scrollbar-track: var(--scrollbar-track-light);
         --scrollbar-thumb: var(--scrollbar-thumb-light);
+        --scrollbar-thumb-hover: var(--scrollbar-thumb-hover-light);
+        --scrollbar-thumb-active: var(--scrollbar-thumb-active-light);
     }
 
     @supports (color: light-dark(white, black)) {
@@ -178,11 +190,12 @@
         --orb-3: light-dark(var(--orb-3-light), var(--orb-3-dark));
         --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
         --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+        --scrollbar-thumb-hover: light-dark(var(--scrollbar-thumb-hover-light), var(--scrollbar-thumb-hover-dark));
+        --scrollbar-thumb-active: light-dark(var(--scrollbar-thumb-active-light), var(--scrollbar-thumb-active-dark));
     }
 
     color-scheme: light dark;
     accent-color: var(--accent);
-    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 
     --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
     --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
@@ -196,16 +209,41 @@
     --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@supports not (scrollbar-color: auto) {
-    ::-webkit-scrollbar {
-        width: 12px;
-        height: 12px;
-    }
-    ::-webkit-scrollbar-thumb {
-        background: var(--scrollbar-thumb);
-    }
-    ::-webkit-scrollbar-track {
-        background: var(--scrollbar-track);
+/* Custom Liquid Glass scrollbar (Chromium / Safari / Edge) */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 3px solid var(--scrollbar-track);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+    border-width: 2px;
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: var(--scrollbar-thumb-active);
+    border-width: 2px;
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+}
+
+/* Firefox thin themed scrollbar (kept isolated so Chromium preserves ::-webkit-scrollbar) */
+@supports (-moz-appearance: none) {
+    :root {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb-hover) var(--scrollbar-track);
     }
 }
 
