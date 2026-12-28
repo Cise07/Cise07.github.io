@@ -1,0 +1,22 @@
+{
+  "name": "Gabriele Ciseria (CISE) PortFolio",
+  "short_name": "_CISE_",
+  "description": "Portfolio of Gabriele Ciseria (Cise07 / _CISE_), Software Developer in Treviglio, Italy.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#120e24",
+  "theme_color": "#120e24",
+  "icons": [
+    {
+      "src": "assets/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "assets/home_cat_pic.webp",
+      "sizes": "720x720",
+      "type": "image/webp"
+    }
+  ]
+}
