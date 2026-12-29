@@ -1,6 +1,6 @@
 # 🚀 Gabriele Ciseria (`_CISE_`) — Developer Portfolio
 
-[![Live Website](https://img.shields.io/badge/Live_Portfolio-cise07.github.io-7c3aed?style=for-the-badge&logo=githubpages&logoColor=white)](https://cise07.github.io/)
+[![Live Website](https://img.shields.io/badge/Live_Portfolio-gabriele--ciseria.is--a.dev-7c3aed?style=for-the-badge&logo=githubpages&logoColor=white)](https://gabriele-ciseria.is-a.dev/)
 [![GitHub](https://img.shields.io/badge/GitHub-Cise07-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cise07)
 
 Personal developer portfolio showcasing my open-source tools, mobile applications, IoT platforms, technical stack, and certifications.
@@ -31,7 +31,7 @@ Built from scratch with **zero external UI/icon CDN frameworks** for instant loa
 
 ## 📂 Featured Projects
 
-- **[AI Burnrate Tool](https://github.com/Cise07/ai-burnrate-tool)** ([Live Demo](https://cise07.github.io/ai-burnrate-tool/)) — Real-time local token & API-equivalent cost tracker for Antigravity CLI, Claude Code, and Codex CLI with a React dashboard and CLI reporter.
+- **[AI Burnrate Tool](https://github.com/Cise07/ai-burnrate-tool)** ([Live Demo](https://gabriele-ciseria.is-a.dev/ai-burnrate-tool/)) — Real-time local token & API-equivalent cost tracker for Antigravity CLI, Claude Code, and Codex CLI with a React dashboard and CLI reporter.
 - **[Android Sim Racing Dashboard](https://github.com/Cise07/android-racing-dashboard)** — Real-time GT3 telemetry dashboard in Kotlin & Jetpack Compose backed by a Python WebSocket bridge.
 - **[bE-More — Smart Energy System](https://medium.com/@gizano/winning-a-tech-contest-with-be-more-integrating-iot-and-local-ai-for-a-greener-office-f906ec921963)** — Contest-winning fullstack IoT platform integrating Arduino sensors, React dashboards, and local AI analytics.
 - **[BMO Local AI Assistant](https://github.com/Cise07/bmo-ai-assistant)** — Offline-first Python AI assistant inspired by BMO with optional web search.
@@ -45,7 +45,7 @@ Built from scratch with **zero external UI/icon CDN frameworks** for instant loa
 
 ## 📫 Contact
 
-- **Portfolio:** [cise07.github.io](https://cise07.github.io/)
+- **Portfolio:** [gabriele-ciseria.is-a.dev](https://gabriele-ciseria.is-a.dev/)
 - **Email:** [ciseriagabriele.business@gmail.com](mailto:ciseriagabriele.business@gmail.com)
 - **GitHub:** [@Cise07](https://github.com/Cise07)
 - **Instagram:** [@24.7_cise](https://www.instagram.com/24.7_cise)

@@ -11,7 +11,7 @@ const PROJECTS = [
         tags: ["React", "CLI", "Token Telemetry", "Developer Tools"],
         links: [
             { label: "Repository", url: "https://github.com/Cise07/ai-burnrate-tool", icon: "github" },
-            { label: "Live Demo", url: "https://cise07.github.io/ai-burnrate-tool/", icon: "external" }
+            { label: "Live Demo", url: "https://gabriele-ciseria.is-a.dev/ai-burnrate-tool/", icon: "external" }
         ]
     },
     {
