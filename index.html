@@ -34,17 +34,17 @@
     <meta property="og:title" content="Gabriele Ciseria (CISE) PortFolio">
     <meta property="og:description" content="Portfolio of Gabriele Ciseria (Cise07): Fullstack Web, Python & Java backends, Android telemetry apps, and contest-winning IoT systems.">
     <meta property="og:url" content="https://cise07.github.io/">
-    <meta property="og:image" content="https://cise07.github.io/assets/home_cat_pic.webp">
-    <meta property="og:image:type" content="image/webp">
-    <meta property="og:image:width" content="720">
-    <meta property="og:image:height" content="720">
+    <meta property="og:image" content="https://cise07.github.io/assets/og-cover.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Gabriele Ciseria (_CISE_) Software Developer Portfolio">
     <meta property="og:locale" content="en_US">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Gabriele Ciseria (CISE) PortFolio">
     <meta name="twitter:description" content="Portfolio of Gabriele Ciseria (Cise07): Fullstack Web, Python & Java backends, Android telemetry apps, and contest-winning IoT systems.">
-    <meta name="twitter:image" content="https://cise07.github.io/assets/home_cat_pic.webp">
+    <meta name="twitter:image" content="https://cise07.github.io/assets/og-cover.png">
     <meta name="twitter:image:alt" content="Gabriele Ciseria (_CISE_) Software Developer Portfolio">
 
     <link rel="icon" href="assets/favicon.ico">
@@ -415,5 +415,47 @@
             <a href="#top" class="footer-top">Back to top ↑</a>
         </div>
     </footer>
+
+    <dialog id="mediaLightbox" class="lightbox-dialog" aria-labelledby="lightboxTitle" aria-describedby="lightboxMeta">
+        <div class="lightbox-shell">
+            <div class="lightbox-header">
+                <div class="lightbox-heading">
+                    <span id="lightboxCounter" class="lightbox-counter"></span>
+                    <h3 id="lightboxTitle" class="lightbox-title"></h3>
+                    <p id="lightboxMeta" class="lightbox-meta"></p>
+                </div>
+                <div class="lightbox-controls">
+                    <a id="lightboxExternal" href="#" target="_blank" rel="noopener noreferrer" class="icon-btn lightbox-action" title="Open original image" aria-label="Open original image in new tab">
+                        <svg class="icon-external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M7 7h10v10"/>
+                        </svg>
+                    </a>
+                    <button type="button" id="lightboxClose" class="icon-btn lightbox-action" title="Close preview (Esc)" aria-label="Close preview">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="lightbox-stage-wrap">
+                <button type="button" id="lightboxPrev" class="icon-btn lightbox-nav lightbox-nav-prev" aria-label="Previous item" title="Previous (Left Arrow)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+                <figure class="lightbox-stage">
+                    <img id="lightboxImg" src="" alt="" class="lightbox-img">
+                </figure>
+                <button type="button" id="lightboxNext" class="icon-btn lightbox-nav lightbox-nav-next" aria-label="Next item" title="Next (Right Arrow)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="lightboxFooter" class="lightbox-footer" hidden></div>
+        </div>
+    </dialog>
 </body>
 </html>

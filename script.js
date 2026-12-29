@@ -189,12 +189,14 @@ const CERTIFICATES = [
 const ICONS = {
     github: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`,
     external: `<svg class="icon-external" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>`,
-    article: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+    article: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+    expand: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`
 };
 
 const INITIAL_PROJECTS_LIMIT = 4;
 let currentProjectFilter = "all";
 let isProjectsExpanded = false;
+let currentFilteredProjects = PROJECTS;
 
 function getCardSpanClass(index, totalVisible) {
     if (totalVisible === 2 || totalVisible === 4) {
@@ -243,6 +245,7 @@ function renderProjects(filter = currentProjectFilter, options = {}) {
     const filtered = filter === "all"
         ? PROJECTS
         : PROJECTS.filter((project) => project.category === filter);
+    currentFilteredProjects = filtered;
 
     const visibleCount = isProjectsExpanded
         ? filtered.length
@@ -271,7 +274,10 @@ function renderProjects(filter = currentProjectFilter, options = {}) {
         return `
             <article class="project-card${spanClass}${hiddenClass}${filterAnimClass}" style="--card-idx: ${animDelayIdx}">
                 <div class="project-media">
-                    <img src="${project.image}" alt="${project.alt}" width="${project.width}" height="${project.height}" loading="lazy" decoding="async">
+                    <button type="button" class="project-media-trigger" data-lightbox-group="projects" data-lightbox-index="${idx}" aria-label="Preview ${project.title} screenshot">
+                        <img src="${project.image}" alt="${project.alt}" width="${project.width}" height="${project.height}" loading="lazy" decoding="async">
+                        <span class="media-zoom-hint" aria-hidden="true">${ICONS.expand}<span>Preview</span></span>
+                    </button>
                     ${featuredBadge}
                 </div>
                 <div class="project-body">
@@ -289,21 +295,130 @@ function renderCertificates() {
     const list = document.getElementById("certificatesList");
     if (!list) return;
 
-    list.innerHTML = CERTIFICATES.map((cert) => `
+    list.innerHTML = CERTIFICATES.map((cert, idx) => `
         <article class="cert-item">
-            <div class="cert-thumb">
+            <button type="button" class="cert-thumb cert-thumb-btn" data-lightbox-group="certificates" data-lightbox-index="${idx}" aria-label="Preview ${cert.title}">
                 <img src="${cert.image}" alt="${cert.alt}" width="${cert.width}" height="${cert.height}" loading="lazy" decoding="async">
-            </div>
+            </button>
             <div class="cert-info">
                 <h3 class="cert-title">${cert.title}</h3>
                 <p class="cert-meta">${cert.issuer}</p>
             </div>
-            <a href="${cert.image}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" aria-label="${cert.actionLabel}: ${cert.title}">
+            <button type="button" class="btn btn-secondary btn-sm" data-lightbox-group="certificates" data-lightbox-index="${idx}" aria-label="${cert.actionLabel}: ${cert.title}">
                 <span>${cert.actionLabel}</span>
-                ${ICONS.external}
-            </a>
+                ${ICONS.expand}
+            </button>
         </article>
     `).join("");
+}
+
+function initLightbox() {
+    const dialog = document.getElementById("mediaLightbox");
+    const imgEl = document.getElementById("lightboxImg");
+    const titleEl = document.getElementById("lightboxTitle");
+    const metaEl = document.getElementById("lightboxMeta");
+    const counterEl = document.getElementById("lightboxCounter");
+    const externalEl = document.getElementById("lightboxExternal");
+    const footerEl = document.getElementById("lightboxFooter");
+    const closeBtn = document.getElementById("lightboxClose");
+    const prevBtn = document.getElementById("lightboxPrev");
+    const nextBtn = document.getElementById("lightboxNext");
+    if (!dialog || !imgEl || !titleEl || !metaEl || !counterEl || !externalEl || !footerEl) return;
+
+    let activeGroup = null;
+    let activeIndex = 0;
+    let lastTrigger = null;
+
+    const getItems = () => (activeGroup === "projects" ? currentFilteredProjects : CERTIFICATES);
+
+    const renderSlide = () => {
+        const items = getItems();
+        if (!items.length) return;
+
+        activeIndex = ((activeIndex % items.length) + items.length) % items.length;
+        const item = items[activeIndex];
+        const isProject = activeGroup === "projects";
+
+        imgEl.src = item.image;
+        imgEl.alt = item.alt;
+        imgEl.width = item.width;
+        imgEl.height = item.height;
+
+        titleEl.textContent = item.title;
+        metaEl.textContent = isProject ? item.tags.join(" · ") : item.issuer;
+        counterEl.textContent = `${activeIndex + 1} / ${items.length}`;
+        externalEl.href = item.image;
+
+        const hasMultiple = items.length > 1;
+        if (prevBtn) prevBtn.hidden = !hasMultiple;
+        if (nextBtn) nextBtn.hidden = !hasMultiple;
+
+        if (isProject) {
+            const linksHtml = item.links
+                .map((link, index) => {
+                    const variant = index === 0 && item.featured ? "btn-primary" : "btn-secondary";
+                    return `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="btn ${variant} btn-sm">${ICONS[link.icon] || ICONS.external}<span>${link.label}</span></a>`;
+                })
+                .join("");
+            footerEl.innerHTML = `<p class="lightbox-desc">${item.description}</p><div class="lightbox-links">${linksHtml}</div>`;
+            footerEl.hidden = false;
+        } else {
+            footerEl.innerHTML = "";
+            footerEl.hidden = true;
+        }
+    };
+
+    const openLightbox = (group, index, trigger) => {
+        activeGroup = group;
+        activeIndex = index;
+        lastTrigger = trigger || null;
+        renderSlide();
+        if (!dialog.open) {
+            dialog.showModal();
+        }
+    };
+
+    const step = (delta) => {
+        if (!dialog.open) return;
+        activeIndex += delta;
+        renderSlide();
+    };
+
+    document.addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-lightbox-group][data-lightbox-index]");
+        if (!trigger) return;
+        const group = trigger.dataset.lightboxGroup;
+        const index = Number(trigger.dataset.lightboxIndex);
+        if (!group || Number.isNaN(index)) return;
+        openLightbox(group, index, trigger);
+    });
+
+    closeBtn?.addEventListener("click", () => dialog.close());
+    prevBtn?.addEventListener("click", () => step(-1));
+    nextBtn?.addEventListener("click", () => step(1));
+
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+
+    dialog.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            step(-1);
+        } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            step(1);
+        }
+    });
+
+    dialog.addEventListener("close", () => {
+        if (lastTrigger && typeof lastTrigger.focus === "function" && lastTrigger.isConnected) {
+            lastTrigger.focus();
+        }
+        lastTrigger = null;
+    });
 }
 
 function syncGliderVars(container, target, prefix) {
@@ -977,6 +1092,7 @@ function bootstrapPortfolio() {
     initThemeToggle();
     initNavigation();
     initFiltersAndCopy();
+    initLightbox();
     initScrollAndInteractiveMotion();
     initScrollPersistenceAndAnchors();
 
